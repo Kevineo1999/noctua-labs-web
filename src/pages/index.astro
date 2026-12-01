@@ -1,0 +1,1390 @@
+---
+import '../styles/global.css';
+import { formatQaConsoleRun, QA_CONSOLE_TESTS, SERVICE_PILLARS } from '../lib/services-data';
+import {
+  IMPROVISED_AI_POINTS,
+  PREVENTIVE_QA_POINTS,
+  PROCESS_STEPS,
+} from '../lib/methodology-data';
+import { ANELE_CASE_STUDY } from '../lib/case-study-data';
+import { NOCTUA_ABOUT } from '../lib/about-data';
+import { CONTACT_CONFIG, DIAGNOSTIC_SERVICE_OPTIONS } from '../lib/contact-data';
+
+const qaRunSummary = formatQaConsoleRun(QA_CONSOLE_TESTS);
+const initialShot = ANELE_CASE_STUDY.screenshots[0];
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07090E" />
+    <meta
+      name="description"
+      content="Noctua Labs — Consultoría de aseguramiento de calidad (QA), automatización de pruebas y desarrollo de software con enfoque de cero defectos en producción."
+    />
+    <title>Noctua Labs — Ingeniería de Software & QA</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:site_name" content="Noctua Labs" />
+    <meta property="og:title" content="Noctua Labs — Ingeniería de Software & QA" />
+    <meta
+      property="og:description"
+      content="Aseguramiento de calidad de software, automatización E2E y desarrollo de precisión para equipos que exigen despliegues sin defectos críticos."
+    />
+    <meta property="og:image" content="/noctua-logo-inverted.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Noctua Labs — Ingeniería de Software & QA" />
+    <meta
+      name="twitter:description"
+      content="Aseguramiento de calidad de software, automatización E2E y desarrollo de precisión para equipos que exigen despliegues sin defectos críticos."
+    />
+    <meta name="twitter:image" content="/noctua-logo-inverted.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#07090E] text-[#F8FAFC]">
+    <a
+      href="#main-content"
+      data-testid="skip-link"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-lg focus:bg-[#0459FA] focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-semibold focus:text-[#F8FAFC]"
+    >
+      Saltar al contenido principal
+    </a>
+
+    <canvas
+      data-testid="starfield-canvas"
+      aria-hidden="true"
+      class="pointer-events-none fixed inset-0 z-0 h-full w-full"
+    ></canvas>
+
+    <header class="sticky top-0 z-50 border-b border-[rgba(255,255,255,0.08)] bg-[#030508]/90 backdrop-blur-md">
+      <nav aria-label="Navegación principal" class="mx-auto max-w-6xl px-6 py-4">
+        <div class="flex items-center justify-between">
+          <a href="#" class="flex items-center gap-3">
+            <img
+              src="/noctua-logo-inverted.png"
+              alt="Noctua Labs — Software & QA"
+              class="h-8 w-auto sm:h-9"
+            />
+          </a>
+          <ul class="hidden items-center gap-8 text-sm font-medium text-[#94A3B8] md:flex">
+            <li><a href="#servicios" class="transition-colors hover:text-[#F8FAFC]">Servicios</a></li>
+            <li><a href="#casos" class="transition-colors hover:text-[#F8FAFC]">Casos</a></li>
+            <li><a href="#nosotros" class="transition-colors hover:text-[#F8FAFC]">Nosotros</a></li>
+            <li><a href="#contacto" class="transition-colors hover:text-[#F8FAFC]">Contacto</a></li>
+          </ul>
+          <button
+            type="button"
+            data-testid="mobile-menu-toggle"
+            aria-expanded="false"
+            aria-controls="mobile-nav-panel"
+            aria-label="Abrir menú de navegación"
+            class="inline-flex cursor-pointer items-center justify-center rounded-lg border border-[rgba(255,255,255,0.12)] bg-[#0E121B] px-3 py-1.5 font-mono text-xs text-[#F8FAFC] md:hidden"
+          >
+            Menú
+          </button>
+        </div>
+
+        <ul
+          id="mobile-nav-panel"
+          data-testid="mobile-menu"
+          class="mt-4 hidden flex-col gap-3 border-t border-[rgba(255,255,255,0.08)] pt-4 text-sm font-medium text-[#94A3B8] md:hidden"
+        >
+          <li><a href="#servicios" data-mobile-link class="block py-1 transition-colors hover:text-[#F8FAFC]">Servicios</a></li>
+          <li><a href="#casos" data-mobile-link class="block py-1 transition-colors hover:text-[#F8FAFC]">Casos</a></li>
+          <li><a href="#nosotros" data-mobile-link class="block py-1 transition-colors hover:text-[#F8FAFC]">Nosotros</a></li>
+          <li><a href="#contacto" data-mobile-link class="block py-1 transition-colors hover:text-[#F8FAFC]">Contacto</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main-content" class="relative z-10">
+      <section aria-labelledby="hero-heading" class="relative mx-auto grid max-w-6xl gap-12 px-6 py-24 lg:grid-cols-12 lg:items-center">
+        <div class="space-y-6 lg:col-span-7">
+          <div class="inline-flex items-center gap-2 rounded-full border border-[rgba(255,255,255,0.08)] bg-[#0E121B] px-3.5 py-1.5 font-mono text-xs text-[#94A3B8]" data-testid="qa-badge">
+            <span class="h-2 w-2 rounded-full bg-[#10B981]"></span>
+            <h2 class="font-mono font-medium tracking-wide text-[#F8FAFC]">NOCTUA LABS · SOFTWARE &amp; QA</h2>
+          </div>
+
+          <h1 id="hero-heading" class="text-4xl font-bold tracking-[-0.02em] text-[#F8FAFC] sm:text-5xl lg:text-6xl">
+            Ingeniería disciplinada: Software que no se rompe
+          </h1>
+
+          <p class="max-w-2xl text-lg leading-relaxed text-[#94A3B8]">
+            Construimos plataformas a la medida y blindamos tu operación con metodologías ágiles, TDD y <strong class="font-medium text-[#F8FAFC]">QA preventivo</strong> desde el día uno. Potenciamos la IA con criterio de ingeniería real, sin desarrollo improvisado ni burocracia.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a
+              href="#contacto"
+              class="inline-flex items-center justify-center rounded-lg bg-[#0459FA] px-6 py-3.5 text-sm font-semibold text-[#F8FAFC] shadow-[0_0_24px_rgba(4,89,250,0.25)] transition-colors hover:bg-[#0346C4]"
+            >
+              Agendar diagnóstico
+            </a>
+            <a
+              href="#servicios"
+              class="inline-flex items-center justify-center rounded-lg border border-[rgba(255,255,255,0.08)] bg-[#0E121B] px-6 py-3.5 text-sm font-medium text-[#F8FAFC] transition-colors hover:border-[#0459FA]/50"
+            >
+              Explorar servicios
+            </a>
+          </div>
+        </div>
+
+        <div
+          data-testid="owl-constellation-stage"
+          data-scan-status="idle"
+          role="button"
+          tabindex="0"
+          aria-label="Escanear bugs con el búho de Noctua Labs"
+          class="group relative flex min-h-[380px] cursor-pointer flex-col items-center justify-center bg-transparent p-2 focus:outline-none lg:col-span-5"
+        >
+          <canvas
+            data-testid="owl-constellation-canvas"
+            width="440"
+            height="380"
+            class="h-[340px] w-full max-w-[440px]"
+          ></canvas>
+          <div
+            data-testid="bug-scan-status"
+            class="mt-1 rounded-full border border-[rgba(255,255,255,0.12)] bg-[#07090E]/75 px-3.5 py-1 font-mono text-xs tracking-wide text-[#94A3B8] backdrop-blur-xs transition-colors group-hover:border-[#0459FA]/60 group-hover:text-[#F8FAFC]"
+          >[ CLIC EN EL BÚHO PARA ESCANEAR BUGS ]</div>
+        </div>
+      </section>
+
+      <section id="servicios" aria-labelledby="servicios-heading" class="mx-auto max-w-6xl px-6 py-24">
+        <div class="mb-12 max-w-3xl space-y-4">
+          <span class="font-mono text-xs uppercase tracking-widest text-[#0459FA]">[ PILARES DE SERVICIO ]</span>
+          <h2 id="servicios-heading" class="text-3xl font-bold tracking-[-0.02em] text-[#F8FAFC] sm:text-4xl">
+            Soluciones de ingeniería y QA diseñadas para tu negocio
+          </h2>
+          <p class="text-base leading-relaxed text-[#94A3B8]">
+            Desde plataformas operativas hechas a la medida hasta blindaje automatizado de pruebas. Selecciona cada pilar para explorar entregables y metodología.
+          </p>
+        </div>
+
+        <div class="space-y-4" data-testid="service-pillars-list">
+          {SERVICE_PILLARS.map((pillar, idx) => {
+            const isInitialOpen = idx === 0;
+            return (
+              <article
+                data-service-card={pillar.id}
+                class="rounded-2xl border border-[rgba(255,255,255,0.08)] bg-[#0E121B]/75 backdrop-blur-md transition-colors hover:border-[#0459FA]/40"
+              >
+                <h3>
+                  <button
+                    type="button"
+                    data-service-toggle={pillar.id}
+                    aria-expanded={isInitialOpen ? 'true' : 'false'}
+                    aria-controls={`panel-${pillar.id}`}
+                    class="flex w-full cursor-pointer items-center justify-between gap-4 px-6 py-5 text-left"
+                  >
+                    <div class="flex items-center gap-4">
+                      <span class="font-mono text-sm font-medium text-[#0459FA]">{pillar.indexLabel}</span>
+                      <span class="text-xl font-semibold text-[#F8FAFC]">{pillar.title}</span>
+                    </div>
+                    <span
+                      data-service-chevron={pillar.id}
+                      class="font-mono text-sm text-[#94A3B8] transition-transform"
+                    >
+                      {isInitialOpen ? '−' : '+'}
+                    </span>
+                  </button>
+                </h3>
+
+                <div
+                  id={`panel-${pillar.id}`}
+                  data-service-panel={pillar.id}
+                  class={isInitialOpen ? 'border-t border-[rgba(255,255,255,0.08)] px-6 py-6' : 'hidden border-t border-[rgba(255,255,255,0.08)] px-6 py-6'}
+                >
+                  <p class="text-base font-medium text-[#F8FAFC]">{pillar.subtitle}</p>
+                  <p class="mt-2 text-sm leading-relaxed text-[#94A3B8]">{pillar.businessValue}</p>
+
+                  <ul class="mt-5 grid gap-3 sm:grid-cols-3">
+                    {pillar.deliverables.map((item) => (
+                      <li class="rounded-xl border border-[rgba(255,255,255,0.08)] bg-[#07090E]/60 p-4 text-sm text-[#F8FAFC]">
+                        <span class="mr-2 font-mono text-[#10B981]">✓</span>
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div class="mt-5 flex flex-wrap gap-2">
+                    {pillar.tags.map((tag) => (
+                      <span class="rounded-full border border-[rgba(255,255,255,0.08)] bg-[#07090E]/80 px-3 py-1 font-mono text-xs text-[#94A3B8]">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+
+                  {pillar.hasQaConsole && (
+                    <div
+                      data-testid="qa-mini-console"
+                      data-console-state="ready"
+                      class="mt-6 rounded-xl border border-[rgba(255,255,255,0.08)] bg-[#05070B]/95 p-4 font-mono text-xs"
+                    >
+                      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[rgba(255,255,255,0.08)] pb-3">
+                        <div class="flex items-center gap-2">
+                          <span class="h-2.5 w-2.5 rounded-full bg-[#EF4444]"></span>
+                          <span class="h-2.5 w-2.5 rounded-full bg-[#F59E0B]"></span>
+                          <span class="h-2.5 w-2.5 rounded-full bg-[#10B981]"></span>
+                          <span class="ml-2 text-[#94A3B8]">noctua-qa-runner — npx playwright test</span>
+                        </div>
+                        <button
+                          type="button"
+                          data-testid="qa-console-run-btn"
+                          class="cursor-pointer rounded-md bg-[#0459FA] px-3 py-1.5 font-mono text-xs font-medium text-[#F8FAFC] transition-colors hover:bg-[#0346C4]"
+                        >
+                          Ejecutar suite QA
+                        </button>
+                      </div>
+
+                      <ul class="mt-3 space-y-2" data-testid="qa-console-logs">
+                        {QA_CONSOLE_TESTS.map((entry) => (
+                          <li
+                            data-qa-test-row={entry.id}
+                            class="flex flex-wrap items-center justify-between gap-2 rounded bg-[#0E121B]/70 px-3 py-1.5"
+                          >
+                            <div class="flex items-center gap-2">
+                              <span data-qa-badge={entry.id} class="rounded bg-[#10B981]/15 px-1.5 py-0.5 text-[#10B981]">
+                                {entry.status}
+                              </span>
+                              <span class="text-[#94A3B8]">{entry.suite}</span>
+                              <span class="text-[#F8FAFC]">› {entry.name}</span>
+                            </div>
+                            <span class="text-[#94A3B8]">{entry.durationMs}ms</span>
+                          </li>
+                        ))}
+                      </ul>
+
+                      <div class="mt-3 flex items-center justify-between border-t border-[rgba(255,255,255,0.08)] pt-3">
+                        <span class="text-[#94A3B8]">Estado del pipeline:</span>
+                        <span data-testid="qa-console-summary" class="font-medium text-[#10B981]">
+                          {qaRunSummary.summaryText}
+                        </span>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+        <div id="metodologia" class="mt-24 scroll-mt-24 space-y-12" aria-labelledby="metodologia-heading">
+          <div class="max-w-3xl space-y-4">
+            <span class="font-mono text-xs uppercase tracking-widest text-[#0459FA]">[ DIFERENCIADOR Y METODOLOGÍA ]</span>
+            <h2 id="metodologia-heading" class="text-3xl font-bold tracking-[-0.02em] text-[#F8FAFC] sm:text-4xl">
+              No nos peleamos con la IA: la potenciamos con ingeniería real
+            </h2>
+            <p class="text-base leading-relaxed text-[#94A3B8]">
+              Generar código rápido sin criterio termina saliendo caro en parches y retrasos. Así contrasta el desarrollo improvisado frente a nuestro estándar de ejecución.
+            </p>
+          </div>
+
+          <div class="grid gap-6 md:grid-cols-2">
+            <article
+              data-testid="comparison-improvised"
+              class="rounded-2xl border border-[rgba(255,255,255,0.08)] bg-[#0E121B]/75 p-6 backdrop-blur-md"
+            >
+              <div class="mb-4 flex items-center gap-2 font-mono text-xs text-[#EF4444]">
+                <span class="h-2 w-2 rounded-full bg-[#EF4444]"></span>
+                <span>RIESGO OPERATIVO</span>
+              </div>
+              <h3 class="text-xl font-semibold text-[#F8FAFC]">Desarrollo improvisado con IA</h3>
+              <ul class="mt-5 space-y-3 text-sm text-[#94A3B8]">
+                {IMPROVISED_AI_POINTS.map((point) => (
+                  <li class="flex items-start gap-3">
+                    <span data-marker="error" class="mt-0.5 font-mono font-medium text-[#EF4444]">✕</span>
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+
+            <article
+              data-testid="comparison-preventive"
+              class="rounded-2xl border border-[#0459FA]/30 bg-[#0E121B]/80 p-6 backdrop-blur-md"
+            >
+              <div class="mb-4 flex items-center gap-2 font-mono text-xs text-[#10B981]">
+                <span class="h-2 w-2 rounded-full bg-[#10B981]"></span>
+                <span>SELLO NOCTUA</span>
+              </div>
+              <h3 class="text-xl font-semibold text-[#F8FAFC]">Ingeniería con QA preventivo</h3>
+              <ul class="mt-5 space-y-3 text-sm text-[#F8FAFC]">
+                {PREVENTIVE_QA_POINTS.map((point) => (
+                  <li class="flex items-start gap-3">
+                    <span data-marker="pass" class="mt-0.5 font-mono font-medium text-[#10B981]">✓</span>
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          </div>
+
+          <div data-testid="process-steps" class="grid gap-6 md:grid-cols-3">
+            {PROCESS_STEPS.map((step) => (
+              <article class="rounded-2xl border border-[rgba(255,255,255,0.08)] bg-[#0E121B]/75 p-6 backdrop-blur-md">
+                <span data-step-number class="font-mono text-sm font-medium text-[#0459FA]">
+                  {step.stepNumber}
+                </span>
+                <h3 class="mt-3 text-lg font-semibold text-[#F8FAFC]">{step.title}</h3>
+                <p class="mt-2 text-sm leading-relaxed text-[#94A3B8]">{step.description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section id="casos" aria-labelledby="casos-heading" class="mx-auto max-w-6xl scroll-mt-20 px-6 py-24">
+        <div class="mb-12 max-w-3xl space-y-4">
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="font-mono text-xs uppercase tracking-widest text-[#0459FA]">[ CASO DE ÉXITO REAL ]</span>
+            <span class="rounded-full border border-[rgba(255,255,255,0.08)] bg-[#0E121B]/80 px-3 py-1 font-mono text-xs text-[#94A3B8]">
+              {ANELE_CASE_STUDY.stackSummary}
+            </span>
+          </div>
+          <h2 id="casos-heading" class="text-3xl font-bold tracking-[-0.02em] text-[#F8FAFC] sm:text-4xl">
+            {ANELE_CASE_STUDY.clientName} — {ANELE_CASE_STUDY.productName}
+          </h2>
+          <p class="text-base leading-relaxed text-[#94A3B8]">
+            Cómo transformamos una operación artesanal saturada por chats y notas sueltas en una plataforma centralizada lista para escalar.
+          </p>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-3">
+          {ANELE_CASE_STUDY.metrics.map((metric) => (
+            <article class="rounded-2xl border border-[rgba(255,255,255,0.08)] bg-[#0E121B]/80 p-6 backdrop-blur-md">
+              <div class="flex items-baseline gap-2">
+                <span data-metric-value class="font-mono text-3xl font-medium text-[#10B981] sm:text-4xl">
+                  {metric.value}
+                </span>
+                <span class="font-mono text-xs uppercase tracking-wider text-[#F8FAFC]">{metric.label}</span>
+              </div>
+              <p class="mt-3 text-sm leading-relaxed text-[#94A3B8]">{metric.detail}</p>
+            </article>
+          ))}
+        </div>
+
+        <div
+          data-testid="case-gallery"
+          class="mt-10 overflow-hidden rounded-2xl border border-[rgba(255,255,255,0.08)] bg-[#0E121B]/85 backdrop-blur-md"
+        >
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[rgba(255,255,255,0.08)] bg-[#07090E]/80 px-4 py-3">
+            <div class="flex items-center gap-2">
+              <span class="h-2.5 w-2.5 rounded-full bg-[#EF4444]"></span>
+              <span class="h-2.5 w-2.5 rounded-full bg-[#F59E0B]"></span>
+              <span class="h-2.5 w-2.5 rounded-full bg-[#10B981]"></span>
+              <span class="ml-2 font-mono text-xs text-[#94A3B8]">anele-sweet-studio.app</span>
+            </div>
+            <div class="flex flex-wrap gap-2" role="group" aria-label="Vistas de Anele Sweet Studio">
+              {ANELE_CASE_STUDY.screenshots.map((shot, idx) => (
+                <button
+                  type="button"
+                  data-case-tab={shot.id}
+                  data-src={shot.src}
+                  data-alt={shot.alt}
+                  data-caption={shot.caption}
+                  aria-pressed={idx === 0 ? 'true' : 'false'}
+                  class={
+                    idx === 0
+                      ? 'cursor-pointer rounded-lg bg-[#0459FA] px-3 py-1.5 font-mono text-xs font-medium text-[#F8FAFC] transition-colors'
+                      : 'cursor-pointer rounded-lg border border-[rgba(255,255,255,0.08)] bg-[#0E121B] px-3 py-1.5 font-mono text-xs text-[#94A3B8] transition-colors hover:text-[#F8FAFC]'
+                  }
+                >
+                  {shot.tabLabel}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div class="bg-[#05070B]/90 p-4 sm:p-6">
+            <div class="mx-auto max-h-[540px] overflow-y-auto rounded-xl border border-[rgba(255,255,255,0.08)]">
+              <img
+                data-testid="case-featured-image"
+                src={initialShot.src}
+                alt={initialShot.alt}
+                loading="lazy"
+                class="h-auto w-full object-cover object-top"
+              />
+            </div>
+            <p data-testid="case-featured-caption" class="mt-3 text-center font-mono text-xs text-[#94A3B8]">
+              {initialShot.caption}
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-10 grid gap-6 lg:grid-cols-2">
+          <article class="rounded-2xl border border-[rgba(255,255,255,0.08)] bg-[#0E121B]/75 p-6 backdrop-blur-md">
+            <div class="mb-3 flex items-center gap-2 font-mono text-xs text-[#F59E0B]">
+              <span class="h-2 w-2 rounded-full bg-[#F59E0B]"></span>
+              <span>EL PROBLEMA</span>
+            </div>
+            <h3 class="text-xl font-semibold text-[#F8FAFC]">{ANELE_CASE_STUDY.problemTitle}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#94A3B8]">{ANELE_CASE_STUDY.problemIntro}</p>
+            <ul class="mt-5 space-y-4">
+              {ANELE_CASE_STUDY.problems.map((item) => (
+                <li class="border-l-2 border-[#F59E0B]/50 pl-4">
+                  <p class="text-sm font-semibold text-[#F8FAFC]">{item.title}</p>
+                  <p class="mt-1 text-sm leading-relaxed text-[#94A3B8]">{item.description}</p>
+                </li>
+              ))}
+            </ul>
+          </article>
+
+          <article class="rounded-2xl border border-[#0459FA]/30 bg-[#0E121B]/80 p-6 backdrop-blur-md">
+            <div class="mb-3 flex items-center gap-2 font-mono text-xs text-[#10B981]">
+              <span class="h-2 w-2 rounded-full bg-[#10B981]"></span>
+              <span>LA SOLUCIÓN NOCTUA</span>
+            </div>
+            <h3 class="text-xl font-semibold text-[#F8FAFC]">{ANELE_CASE_STUDY.solutionTitle}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#94A3B8]">{ANELE_CASE_STUDY.solutionIntro}</p>
+            <ul class="mt-5 space-y-4">
+              {ANELE_CASE_STUDY.solutions.map((item) => (
+                <li class="border-l-2 border-[#0459FA] pl-4">
+                  <p class="text-sm font-semibold text-[#F8FAFC]">{item.title}</p>
+                  <p class="mt-1 text-sm leading-relaxed text-[#94A3B8]">{item.description}</p>
+                </li>
+              ))}
+            </ul>
+          </article>
+        </div>
+
+        <figure class="mt-10 rounded-2xl border border-[rgba(255,255,255,0.08)] bg-[#0E121B]/80 p-8 backdrop-blur-md">
+          <blockquote class="text-lg leading-relaxed text-[#F8FAFC] italic">
+            “{ANELE_CASE_STUDY.testimonial.quote}”
+          </blockquote>
+          <figcaption class="mt-4 flex items-center gap-3 font-mono text-xs text-[#94A3B8]">
+            <span class="h-2 w-2 rounded-full bg-[#0459FA]"></span>
+            <strong class="font-medium text-[#F8FAFC]">{ANELE_CASE_STUDY.testimonial.author}</strong>
+            <span>· {ANELE_CASE_STUDY.testimonial.role}</span>
+          </figcaption>
+        </figure>
+      </section>
+      <section id="nosotros" aria-labelledby="nosotros-heading" class="mx-auto max-w-6xl scroll-mt-20 px-6 py-24">
+        <div class="rounded-2xl border border-[rgba(255,255,255,0.08)] bg-[#0E121B]/80 p-8 backdrop-blur-md sm:p-12">
+          <div class="grid gap-8 lg:grid-cols-12 lg:items-center">
+            <div class="space-y-5 lg:col-span-8">
+              <p class="font-mono text-xs uppercase tracking-widest text-[#0459FA]">
+                [ {NOCTUA_ABOUT.origin} ]
+              </p>
+              <h2 id="nosotros-heading" class="text-3xl font-bold tracking-[-0.02em] text-[#F8FAFC] sm:text-4xl">
+                {NOCTUA_ABOUT.headline}
+              </h2>
+              <p class="text-base leading-relaxed text-[#94A3B8]">
+                {NOCTUA_ABOUT.teaser}
+              </p>
+              <ul class="grid gap-3 pt-2 sm:grid-cols-3">
+                {NOCTUA_ABOUT.highlights.map((item) => (
+                  <li class="rounded-xl border border-[rgba(255,255,255,0.08)] bg-[#07090E]/60 p-4 text-xs leading-relaxed text-[#F8FAFC]">
+                    <span class="mr-1.5 font-mono text-[#10B981]">✓</span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="flex flex-col items-start gap-3 lg:col-span-4 lg:items-end">
+              <button
+                type="button"
+                data-testid="open-about-modal"
+                class="cursor-pointer rounded-lg bg-[#0459FA] px-6 py-3.5 text-sm font-semibold text-[#F8FAFC] shadow-[0_0_24px_rgba(4,89,250,0.25)] transition-colors hover:bg-[#0346C4]"
+              >
+                Leer manifiesto completo
+              </button>
+              <span class="font-mono text-xs text-[#94A3B8]">Misión · Visión · 5 Valores</span>
+            </div>
+          </div>
+        </div>
+
+        <dialog
+          data-testid="about-modal"
+          aria-labelledby="manifesto-modal-title"
+          class="m-auto max-h-[88vh] w-[92vw] max-w-4xl overflow-y-auto rounded-2xl border border-[rgba(255,255,255,0.12)] bg-[#0E121B] p-0 text-[#F8FAFC] shadow-2xl backdrop:bg-[#010204]/80 backdrop:backdrop-blur-sm"
+        >
+          <div data-testid="about-modal-inner" class="p-6 sm:p-10">
+            <div class="flex items-start justify-between gap-4 border-b border-[rgba(255,255,255,0.08)] pb-6">
+              <div>
+                <span class="font-mono text-xs uppercase tracking-widest text-[#0459FA]">
+                  {NOCTUA_ABOUT.origin}
+                </span>
+                <h2 id="manifesto-modal-title" class="mt-2 text-2xl font-bold tracking-[-0.02em] text-[#F8FAFC] sm:text-3xl">
+                  Manifiesto de identidad, propósito y cultura
+                </h2>
+              </div>
+              <button
+                type="button"
+                data-testid="close-about-modal"
+                aria-label="Cerrar manifiesto"
+                class="cursor-pointer rounded-lg border border-[rgba(255,255,255,0.12)] bg-[#07090E] px-3 py-1.5 font-mono text-xs text-[#94A3B8] transition-colors hover:border-[#0459FA] hover:text-[#F8FAFC]"
+              >
+                ESC · Cerrar
+              </button>
+            </div>
+
+            <div class="mt-8 space-y-10">
+              <div class="grid gap-8 md:grid-cols-2">
+                <article class="rounded-xl border border-[rgba(255,255,255,0.08)] bg-[#07090E]/70 p-6">
+                  <span class="font-mono text-xs uppercase tracking-widest text-[#10B981]">[ PROPÓSITO ]</span>
+                  <h3 class="mt-2 text-xl font-semibold text-[#F8FAFC]">Misión</h3>
+                  <p class="mt-3 text-sm leading-relaxed text-[#94A3B8]">{NOCTUA_ABOUT.mission.statement}</p>
+                  <ul class="mt-4 space-y-2.5 text-xs leading-relaxed text-[#F8FAFC]">
+                    {NOCTUA_ABOUT.mission.dailyPoints.map((pt) => (
+                      <li class="flex items-start gap-2">
+                        <span class="font-mono text-[#10B981]">›</span>
+                        <span>{pt}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+
+                <article class="rounded-xl border border-[rgba(255,255,255,0.08)] bg-[#07090E]/70 p-6">
+                  <span class="font-mono text-xs uppercase tracking-widest text-[#0459FA]">[ RUTA DE CRECIMIENTO ]</span>
+                  <h3 class="mt-2 text-xl font-semibold text-[#F8FAFC]">Visión</h3>
+                  <p class="mt-3 text-sm leading-relaxed text-[#94A3B8]">{NOCTUA_ABOUT.vision.statement}</p>
+                  <ol class="mt-4 space-y-3">
+                    {NOCTUA_ABOUT.vision.phases.map((phase) => (
+                      <li class="border-l-2 border-[#0459FA] pl-3">
+                        <span class="font-mono text-xs font-medium text-[#F8FAFC]">
+                          {phase.number} · {phase.badge}
+                        </span>
+                        <p class="mt-1 text-xs leading-relaxed text-[#94A3B8]">{phase.description}</p>
+                      </li>
+                    ))}
+                  </ol>
+                </article>
+              </div>
+
+              <div>
+                <span class="font-mono text-xs uppercase tracking-widest text-[#0459FA]">[ REGLAS OPERATIVAS ]</span>
+                <h3 class="mt-2 text-xl font-semibold text-[#F8FAFC]">Valores fundamentales</h3>
+                <div class="mt-4 grid gap-4 sm:grid-cols-2">
+                  {NOCTUA_ABOUT.values.map((val) => (
+                    <article
+                      data-value-card={val.number}
+                      class="rounded-xl border border-[rgba(255,255,255,0.08)] bg-[#07090E]/70 p-5"
+                    >
+                      <span class="font-mono text-xs font-medium text-[#0459FA]">{val.number}</span>
+                      <h4 class="mt-1 text-base font-semibold text-[#F8FAFC]">{val.title}</h4>
+                      <p class="mt-2 text-xs leading-relaxed text-[#94A3B8]">{val.description}</p>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </dialog>
+      </section>
+      <section id="contacto" aria-labelledby="contacto-heading" class="mx-auto max-w-6xl scroll-mt-20 px-6 py-24">
+        <div class="grid gap-10 lg:grid-cols-12">
+          <div class="space-y-6 lg:col-span-5">
+            <p class="font-mono text-xs uppercase tracking-widest text-[#0459FA]">[ CONTACTO DIRECTO ]</p>
+            <h2 id="contacto-heading" class="text-3xl font-bold tracking-[-0.02em] text-[#F8FAFC] sm:text-4xl">
+              Hablemos de tu proyecto
+            </h2>
+            <p class="text-base leading-relaxed text-[#94A3B8]">
+              Sin vendedores ni intermediarios. Nos sentamos contigo a revisar qué necesitas resolver y te damos una ruta técnica clara y honesta.
+            </p>
+
+            <div class="space-y-3 pt-2">
+              <a
+                data-testid="contact-whatsapp-btn"
+                href={CONTACT_CONFIG.directWhatsAppUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center justify-between rounded-xl border border-[#10B981]/35 bg-[#0E121B]/85 px-5 py-4 transition-colors hover:border-[#10B981]"
+              >
+                <div>
+                  <span class="block font-mono text-xs text-[#10B981]">WHATSAPP DIRECTO</span>
+                  <span class="mt-0.5 block text-base font-semibold text-[#F8FAFC]">{CONTACT_CONFIG.whatsappDisplay}</span>
+                </div>
+                <span class="font-mono text-xs text-[#F8FAFC]">Escribir →</span>
+              </a>
+
+              <a
+                data-testid="contact-schedule-btn"
+                href={CONTACT_CONFIG.calendlyUrl || '#diagnostic-name'}
+                target={CONTACT_CONFIG.calendlyUrl ? '_blank' : undefined}
+                rel={CONTACT_CONFIG.calendlyUrl ? 'noopener noreferrer' : undefined}
+                class="flex items-center justify-between rounded-xl border border-[#0459FA]/40 bg-[#0E121B]/85 px-5 py-4 transition-colors hover:border-[#0459FA]"
+              >
+                <div>
+                  <span class="block font-mono text-xs text-[#0459FA]">AGENDA DE DIAGNÓSTICO</span>
+                  <span class="mt-0.5 block text-base font-semibold text-[#F8FAFC]">Agendar llamada de 30 min</span>
+                </div>
+                <span class="font-mono text-xs text-[#F8FAFC]">Agendar →</span>
+              </a>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[rgba(255,255,255,0.08)] bg-[#0E121B]/85 px-5 py-4">
+                <div>
+                  <span class="block font-mono text-xs text-[#94A3B8]">CORREO ELECTRÓNICO</span>
+                  <span class="mt-0.5 block font-mono text-sm text-[#F8FAFC]">{CONTACT_CONFIG.email}</span>
+                </div>
+                <button
+                  type="button"
+                  data-testid="copy-email-btn"
+                  data-email={CONTACT_CONFIG.email}
+                  class="cursor-pointer rounded-lg border border-[rgba(255,255,255,0.12)] bg-[#07090E] px-3 py-1.5 font-mono text-xs text-[#F8FAFC] transition-colors hover:border-[#0459FA]"
+                >
+                  Copiar correo
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <form
+              data-testid="diagnostic-form"
+              novalidate
+              class="rounded-2xl border border-[rgba(255,255,255,0.08)] bg-[#0E121B]/85 p-6 backdrop-blur-md sm:p-8"
+            >
+              <h3 class="text-xl font-semibold text-[#F8FAFC]">Formulario rápido de diagnóstico</h3>
+              <p class="mt-1 text-sm text-[#94A3B8]">
+                Llena estos datos en 30 segundos y envíanos el resumen listo por tu canal preferido.
+              </p>
+
+              <div class="mt-6 grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label for="diagnostic-name" class="block text-xs font-medium text-[#F8FAFC]">
+                    Nombre *
+                  </label>
+                  <input
+                    id="diagnostic-name"
+                    name="name"
+                    type="text"
+                    placeholder="Tu nombre"
+                    class="mt-1.5 w-full rounded-lg border border-[rgba(255,255,255,0.12)] bg-[#07090E] px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder-[#94A3B8]/50 focus:border-[#0459FA] focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label for="diagnostic-contact" class="block text-xs font-medium text-[#F8FAFC]">
+                    Correo o WhatsApp *
+                  </label>
+                  <input
+                    id="diagnostic-contact"
+                    name="contact"
+                    type="text"
+                    placeholder="correo@empresa.com o 477..."
+                    class="mt-1.5 w-full rounded-lg border border-[rgba(255,255,255,0.12)] bg-[#07090E] px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder-[#94A3B8]/50 focus:border-[#0459FA] focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div class="mt-4">
+                <label for="diagnostic-service" class="block text-xs font-medium text-[#F8FAFC]">
+                  Servicio de interés
+                </label>
+                <select
+                  id="diagnostic-service"
+                  name="service"
+                  class="mt-1.5 w-full rounded-lg border border-[rgba(255,255,255,0.12)] bg-[#07090E] px-3.5 py-2.5 text-sm text-[#F8FAFC] focus:border-[#0459FA] focus:outline-none"
+                >
+                  {DIAGNOSTIC_SERVICE_OPTIONS.map((option) => (
+                    <option value={option}>{option}</option>
+                  ))}
+                </select>
+              </div>
+
+              <div class="mt-4">
+                <label for="diagnostic-message" class="block text-xs font-medium text-[#F8FAFC]">
+                  Cuéntanos tu reto *
+                </label>
+                <textarea
+                  id="diagnostic-message"
+                  name="message"
+                  rows="3"
+                  placeholder="¿Qué proceso manual, sistema o prueba te gustaría resolver?"
+                  class="mt-1.5 w-full rounded-lg border border-[rgba(255,255,255,0.12)] bg-[#07090E] px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder-[#94A3B8]/50 focus:border-[#0459FA] focus:outline-none"
+                ></textarea>
+              </div>
+
+              <p
+                data-testid="diagnostic-feedback"
+                role="status"
+                class="mt-4 hidden font-mono text-xs"
+              ></p>
+
+              <div data-testid="diagnostic-actions" class="mt-4 hidden flex-wrap gap-3">
+                <a
+                  data-testid="diagnostic-send-whatsapp"
+                  href="#"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center rounded-lg bg-[#10B981] px-4 py-2.5 font-mono text-xs font-semibold text-[#07090E] transition-opacity hover:opacity-90"
+                >
+                  Enviar ahora por WhatsApp →
+                </a>
+                <a
+                  data-testid="diagnostic-send-email"
+                  href="#"
+                  class="inline-flex items-center justify-center rounded-lg border border-[rgba(255,255,255,0.12)] bg-[#07090E] px-4 py-2.5 font-mono text-xs text-[#F8FAFC] transition-colors hover:border-[#0459FA]"
+                >
+                  Enviar por correo →
+                </a>
+              </div>
+
+              <button
+                type="submit"
+                class="mt-6 w-full cursor-pointer rounded-lg bg-[#0459FA] px-6 py-3.5 text-sm font-semibold text-[#F8FAFC] shadow-[0_0_24px_rgba(4,89,250,0.25)] transition-colors hover:bg-[#0346C4]"
+              >
+                Preparar diagnóstico
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="relative z-10 border-t border-[rgba(255,255,255,0.08)] bg-[#030508]/90 py-8">
+      <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 font-mono text-xs text-[#94A3B8]">
+        <span>© {new Date().getFullYear()} Noctua Labs · Ingeniería de Software &amp; QA</span>
+        <span>{CONTACT_CONFIG.locationLabel}</span>
+      </div>
+    </footer>
+
+    <script>
+      import {
+        computeMeteorState,
+        createBackgroundConstellations,
+        createCelestialBodies,
+        createGalaxyClusters,
+        createStarfield,
+        DEFAULT_STAR_COUNT,
+        projectStar,
+        STAR_COLORS,
+      } from '../lib/starfield';
+      import {
+        computeBugScanState,
+        createOwlConstellation,
+        projectOwlConstellation,
+      } from '../lib/owl-constellation';
+      import {
+        buildDiagnosticMailtoUrl,
+        buildDiagnosticWhatsAppUrl,
+        CONTACT_CONFIG,
+        validateDiagnosticForm,
+      } from '../lib/contact-data';
+
+      const canvas = document.querySelector<HTMLCanvasElement>('[data-testid="starfield-canvas"]');
+      const ctx = canvas?.getContext('2d');
+      const owlStage = document.querySelector<HTMLElement>('[data-testid="owl-constellation-stage"]');
+      const owlCanvas = document.querySelector<HTMLCanvasElement>('[data-testid="owl-constellation-canvas"]');
+      const owlCtx = owlCanvas?.getContext('2d');
+      const scanStatusEl = document.querySelector<HTMLElement>('[data-testid="bug-scan-status"]');
+      const owlModel = createOwlConstellation();
+      let scanStartTimeMs: number | null = null;
+
+      if (canvas && ctx) {
+        let width = (canvas.width = window.innerWidth || 1280);
+        let height = (canvas.height = window.innerHeight || 800);
+        let clusters = createGalaxyClusters(width, height);
+        let constellations = createBackgroundConstellations(width, height);
+        let celestialBodies = createCelestialBodies(width, height);
+        let stars = createStarfield(DEFAULT_STAR_COUNT, width, height);
+        let pointerX = 0;
+        let pointerY = 0;
+        let scrollY = window.scrollY;
+        let frameCount = 0;
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        canvas.dataset.motionMode = reducedMotion ? 'reduced' : 'full';
+
+        const syncState = () => {
+          canvas.dataset.starCount = String(stars.length);
+          canvas.dataset.galaxyCount = String(clusters.length);
+          canvas.dataset.constellationCount = String(constellations.length);
+          canvas.dataset.parallaxOffset = `${pointerX.toFixed(2)},${pointerY.toFixed(2)},${Math.round(scrollY)}`;
+          if (owlCanvas) {
+            owlCanvas.dataset.nodeCount = String(owlModel.nodes.length);
+            const maxScroll = Math.max(1, document.documentElement.scrollHeight - height);
+            owlCanvas.dataset.scrollProgress = Math.min(1, scrollY / maxScroll).toFixed(2);
+          }
+        };
+
+        const drawOwl = (timeMs: number) => {
+          if (!owlCanvas || !owlCtx) return;
+          const ow = owlCanvas.width;
+          const oh = owlCanvas.height;
+          const maxScroll = Math.max(1, document.documentElement.scrollHeight - height);
+          const scrollProgress = Math.min(1, scrollY / maxScroll);
+          const projected = projectOwlConstellation(owlModel, {
+            width: ow,
+            height: oh,
+            pointerX,
+            pointerY,
+            scrollProgress,
+            timeMs,
+          });
+          const scan = computeBugScanState(scanStartTimeMs, timeMs, reducedMotion);
+          if (scanStartTimeMs !== null && scan.status === 'idle' && !reducedMotion) {
+            scanStartTimeMs = null;
+          }
+
+          if (owlStage && owlStage.dataset.scanStatus !== scan.status) {
+            owlStage.dataset.scanStatus = scan.status;
+          }
+          if (scanStatusEl && scanStatusEl.textContent !== scan.label) {
+            scanStatusEl.textContent = scan.label;
+            scanStatusEl.style.color = scan.status === 'passed' ? '#10B981' : scan.status === 'scanning' ? '#F8FAFC' : '';
+            scanStatusEl.style.borderColor = scan.status === 'passed' ? 'rgba(16, 185, 129, 0.55)' : '';
+          }
+
+          owlCtx.clearRect(0, 0, ow, oh);
+
+          const isGreen = scan.status === 'passed';
+          const eyeRgb = isGreen ? '16, 185, 129' : '4, 89, 250';
+          const pupilNode = projected.nodes.find((n) => n.region === 'pupil')!;
+          const px = pupilNode.x;
+          const py = pupilNode.y + projected.eye.irisRadius * 0.08;
+          const ir = projected.eye.irisRadius;
+
+          const starHaloRadius = ir * (2.1 + scan.eyeFlash * 1.1);
+          const starGlow = owlCtx.createRadialGradient(px, py, 1, px, py, starHaloRadius);
+          starGlow.addColorStop(0, 'rgba(248, 250, 252, 0.95)');
+          starGlow.addColorStop(0.14, 'rgba(226, 238, 255, 0.72)');
+          starGlow.addColorStop(0.35, `rgba(${eyeRgb}, 0.36)`);
+          starGlow.addColorStop(0.68, `rgba(${eyeRgb}, 0.11)`);
+          starGlow.addColorStop(1, `rgba(${eyeRgb}, 0)`);
+          owlCtx.fillStyle = starGlow;
+          owlCtx.beginPath();
+          owlCtx.arc(px, py, starHaloRadius, 0, Math.PI * 2);
+          owlCtx.fill();
+
+          const rayLength = ir * (1.55 + scan.eyeFlash * 0.85);
+          const drawRay = (angle: number, len: number, widthRay: number) => {
+            owlCtx.save();
+            owlCtx.translate(px, py);
+            owlCtx.rotate(angle);
+            const rayGrad = owlCtx.createLinearGradient(-len, 0, len, 0);
+            rayGrad.addColorStop(0, 'rgba(248, 250, 252, 0)');
+            rayGrad.addColorStop(0.35, `rgba(${eyeRgb}, 0.28)`);
+            rayGrad.addColorStop(0.5, 'rgba(248, 250, 252, 0.85)');
+            rayGrad.addColorStop(0.65, `rgba(${eyeRgb}, 0.28)`);
+            rayGrad.addColorStop(1, 'rgba(248, 250, 252, 0)');
+            owlCtx.strokeStyle = rayGrad;
+            owlCtx.lineWidth = widthRay;
+            owlCtx.beginPath();
+            owlCtx.moveTo(-len, 0);
+            owlCtx.lineTo(len, 0);
+            owlCtx.stroke();
+            owlCtx.restore();
+          };
+          drawRay(0, rayLength, 2.0);
+          drawRay(Math.PI * 0.5, rayLength, 2.0);
+          drawRay(Math.PI * 0.25, rayLength * 0.62, 1.2);
+          drawRay(-Math.PI * 0.25, rayLength * 0.62, 1.2);
+
+          const pr = pupilNode.radius * (1.35 + scan.eyeFlash * 0.55);
+          owlCtx.fillStyle = '#F8FAFC';
+          owlCtx.beginPath();
+          owlCtx.arc(px, py, pr, 0, Math.PI * 2);
+          owlCtx.fill();
+
+          const browIndices = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+          owlCtx.save();
+          owlCtx.beginPath();
+          browIndices.forEach((idx, i) => {
+            const pt = projected.nodes[idx];
+            if (i === 0) owlCtx.moveTo(pt.x, pt.y);
+            else owlCtx.lineTo(pt.x, pt.y);
+          });
+          owlCtx.closePath();
+          owlCtx.clip();
+
+          const browNebulaCenters = [2, 3, 4, 5, 6, 7, 8];
+          for (const idx of browNebulaCenters) {
+            const bn = projected.nodes[idx];
+            const puffR = ir * 0.72;
+            const puff = owlCtx.createRadialGradient(bn.x, bn.y, 1, bn.x, bn.y, puffR);
+            puff.addColorStop(0, 'rgba(5, 7, 11, 0.85)');
+            puff.addColorStop(0.6, 'rgba(5, 7, 11, 0.55)');
+            puff.addColorStop(1, 'rgba(5, 7, 11, 0)');
+            owlCtx.fillStyle = puff;
+            owlCtx.beginPath();
+            owlCtx.arc(bn.x, bn.y, puffR, 0, Math.PI * 2);
+            owlCtx.fill();
+          }
+
+          for (const rock of projected.browRocks) {
+            owlCtx.save();
+            owlCtx.translate(rock.x, rock.y);
+            owlCtx.rotate(rock.angle);
+            owlCtx.scale(1, rock.aspect);
+            owlCtx.globalAlpha = rock.alpha;
+            owlCtx.fillStyle = rock.color;
+            owlCtx.beginPath();
+            owlCtx.arc(0, 0, rock.size, 0, Math.PI * 2);
+            owlCtx.fill();
+            owlCtx.restore();
+          }
+          owlCtx.restore();
+
+          owlCtx.save();
+          owlCtx.translate(px, py);
+          owlCtx.rotate(projected.ringRotation);
+          owlCtx.strokeStyle = `rgba(${eyeRgb}, 0.42)`;
+          owlCtx.lineWidth = 1.2;
+          owlCtx.setLineDash([4, 7]);
+          owlCtx.beginPath();
+          owlCtx.arc(0, 0, ir * 1.22, 0.2 * Math.PI, 1.3 * Math.PI);
+          owlCtx.stroke();
+          owlCtx.restore();
+
+          for (const [a, b] of owlModel.links) {
+            const na = projected.nodes[a];
+            const nb = projected.nodes[b];
+            if (!na || !nb) continue;
+            const isIrisLink = na.region === 'iris' || nb.region === 'iris' || na.region === 'pupil' || nb.region === 'pupil';
+            const isBrowBoundary = a >= 3 && a <= 6 && b >= 3 && b <= 7;
+            owlCtx.strokeStyle = isIrisLink
+              ? `rgba(${eyeRgb}, 0.55)`
+              : isBrowBoundary
+                ? 'rgba(248, 250, 252, 0.65)'
+                : 'rgba(248, 250, 252, 0.42)';
+            owlCtx.lineWidth = isIrisLink || isBrowBoundary ? 1.45 : 1.1;
+            owlCtx.beginPath();
+            owlCtx.moveTo(na.x, na.y);
+            owlCtx.lineTo(nb.x, nb.y);
+            owlCtx.stroke();
+          }
+
+          for (const node of projected.nodes) {
+            if (node.region === 'pupil') continue;
+            owlCtx.fillStyle =
+              isGreen && node.region === 'iris' ? '#10B981' : node.color;
+            owlCtx.beginPath();
+            owlCtx.arc(node.x, node.y, node.radius, 0, Math.PI * 2);
+            owlCtx.fill();
+          }
+
+          if (scan.status === 'scanning') {
+            const sweepY = scan.sweepProgress * oh;
+            const beam = owlCtx.createLinearGradient(0, sweepY - 24, 0, sweepY + 6);
+            beam.addColorStop(0, 'rgba(4, 89, 250, 0)');
+            beam.addColorStop(0.8, 'rgba(4, 89, 250, 0.35)');
+            beam.addColorStop(1, 'rgba(16, 185, 129, 0.75)');
+            owlCtx.fillStyle = beam;
+            owlCtx.fillRect(0, sweepY - 24, ow, 30);
+          }
+        };
+
+        const drawFrame = (timeMs: number) => {
+          frameCount += 1;
+          canvas.dataset.frameCount = String(frameCount);
+          const view = { width, height, pointerX, pointerY, scrollY, timeMs };
+          const bgGradient = ctx.createRadialGradient(
+            width * 0.65,
+            height * 0.28,
+            width * 0.05,
+            width * 0.5,
+            height * 0.5,
+            Math.max(width, height) * 0.9
+          );
+          bgGradient.addColorStop(0, '#05070B');
+          bgGradient.addColorStop(0.5, '#020306');
+          bgGradient.addColorStop(1, '#010103');
+          ctx.fillStyle = bgGradient;
+          ctx.fillRect(0, 0, width, height);
+
+          for (const cluster of clusters) {
+            const center = projectStar(
+              { x: cluster.x, y: cluster.y, radius: 1, depth: cluster.depth, color: STAR_COLORS.accent, phase: cluster.phase, clusterId: cluster.id },
+              view
+            );
+            ctx.save();
+            ctx.translate(center.x, center.y);
+            ctx.rotate(cluster.angle);
+
+            ctx.save();
+            ctx.scale(1, cluster.aspect);
+            const disc = ctx.createRadialGradient(0, 0, 2, 0, 0, cluster.radius);
+            disc.addColorStop(0, 'rgba(248, 250, 252, 0.13)');
+            disc.addColorStop(0.32, 'rgba(4, 89, 250, 0.09)');
+            disc.addColorStop(0.7, 'rgba(4, 89, 250, 0.03)');
+            disc.addColorStop(1, 'rgba(4, 89, 250, 0)');
+            ctx.fillStyle = disc;
+            ctx.beginPath();
+            ctx.arc(0, 0, cluster.radius, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+
+            if (cluster.type === 'barred' || cluster.type === 'lenticular') {
+              ctx.save();
+              ctx.scale(1, 0.14);
+              const barRadius = cluster.type === 'barred' ? cluster.radius * 0.55 : cluster.radius * 0.85;
+              const bar = ctx.createRadialGradient(0, 0, 1, 0, 0, barRadius);
+              bar.addColorStop(0, 'rgba(248, 250, 252, 0.16)');
+              bar.addColorStop(0.5, 'rgba(4, 89, 250, 0.08)');
+              bar.addColorStop(1, 'rgba(4, 89, 250, 0)');
+              ctx.fillStyle = bar;
+              ctx.beginPath();
+              ctx.arc(0, 0, barRadius, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.restore();
+            }
+
+            const coreRadius = cluster.radius * 0.24;
+            const core = ctx.createRadialGradient(0, 0, 0, 0, 0, coreRadius);
+            core.addColorStop(0, 'rgba(248, 250, 252, 0.22)');
+            core.addColorStop(0.5, 'rgba(4, 89, 250, 0.1)');
+            core.addColorStop(1, 'rgba(4, 89, 250, 0)');
+            ctx.fillStyle = core;
+            ctx.beginPath();
+            ctx.arc(0, 0, coreRadius, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.restore();
+          }
+
+          for (const star of stars) {
+            const pos = projectStar(star, view);
+            ctx.globalAlpha = pos.alpha;
+            ctx.fillStyle = star.color;
+            if (star.radius <= 1.05) {
+              const d = star.radius * 1.8;
+              ctx.fillRect(pos.x - d * 0.5, pos.y - d * 0.5, d, d);
+            } else {
+              ctx.beginPath();
+              ctx.arc(pos.x, pos.y, star.radius, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+          ctx.globalAlpha = 1;
+
+          for (const constellation of constellations) {
+            const driftX = Math.sin(timeMs * 0.0003 + constellation.phase) * 10;
+            const driftY = Math.cos(timeMs * 0.00025 + constellation.phase) * 7;
+            const projectedNodes = constellation.nodes.map((n) =>
+              projectStar(
+                { x: n.x + driftX, y: n.y + driftY, radius: n.radius, depth: constellation.depth, color: STAR_COLORS.mid, phase: constellation.phase },
+                view
+              )
+            );
+            const lineAlpha = 0.14 + 0.08 * Math.sin(timeMs * 0.001 + constellation.phase);
+            ctx.strokeStyle = `rgba(4, 89, 250, ${lineAlpha.toFixed(3)})`;
+            ctx.lineWidth = 0.9;
+            ctx.beginPath();
+            for (const [a, b] of constellation.links) {
+              const na = projectedNodes[a];
+              const nb = projectedNodes[b];
+              if (na && nb && Math.hypot(na.x - nb.x, na.y - nb.y) < width * 0.35) {
+                ctx.moveTo(na.x, na.y);
+                ctx.lineTo(nb.x, nb.y);
+              }
+            }
+            ctx.stroke();
+
+            for (let i = 0; i < projectedNodes.length; i++) {
+              const p = projectedNodes[i];
+              const r = constellation.nodes[i].radius;
+              ctx.fillStyle = i === 0 ? STAR_COLORS.accent : STAR_COLORS.mid;
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+
+          for (const body of celestialBodies) {
+            const orbitX = Math.cos(timeMs * 0.00025 + body.phase) * 14;
+            const orbitY = Math.sin(timeMs * 0.00025 + body.phase) * 9;
+            const pos = projectStar(
+              { x: body.x + orbitX, y: body.y + orbitY, radius: body.radius, depth: body.depth, color: STAR_COLORS.accent, phase: body.phase },
+              view
+            );
+            ctx.save();
+            ctx.translate(pos.x, pos.y);
+            if (body.kind === 'ringed-planet') {
+              ctx.rotate(body.angle);
+              ctx.fillStyle = '#090D16';
+              ctx.beginPath();
+              ctx.arc(0, 0, body.radius, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.strokeStyle = 'rgba(4, 89, 250, 0.42)';
+              ctx.lineWidth = 1.1;
+              ctx.stroke();
+
+              ctx.scale(1, 0.3);
+              ctx.strokeStyle = 'rgba(248, 250, 252, 0.38)';
+              ctx.lineWidth = 2.4;
+              ctx.beginPath();
+              ctx.arc(0, 0, body.radius * 2.1, 0, Math.PI * 2);
+              ctx.stroke();
+            } else {
+              const pulse = 1 + 0.28 * Math.sin(timeMs * 0.003 + body.phase);
+              const spike = body.radius * 5.2 * pulse;
+              const glow = ctx.createRadialGradient(0, 0, 0, 0, 0, spike);
+              glow.addColorStop(0, 'rgba(248, 250, 252, 0.9)');
+              glow.addColorStop(0.25, 'rgba(4, 89, 250, 0.45)');
+              glow.addColorStop(1, 'rgba(4, 89, 250, 0)');
+              ctx.fillStyle = glow;
+              ctx.beginPath();
+              ctx.arc(0, 0, spike, 0, Math.PI * 2);
+              ctx.fill();
+
+              ctx.strokeStyle = 'rgba(248, 250, 252, 0.55)';
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(-spike, 0);
+              ctx.lineTo(spike, 0);
+              ctx.moveTo(0, -spike);
+              ctx.lineTo(0, spike);
+              ctx.stroke();
+            }
+            ctx.restore();
+          }
+
+          const meteor = computeMeteorState(timeMs, width, height);
+          if (meteor.active) {
+            ctx.save();
+            const grad = ctx.createLinearGradient(meteor.headX, meteor.headY, meteor.tailX, meteor.tailY);
+            grad.addColorStop(0, `rgba(248, 250, 252, ${meteor.alpha.toFixed(3)})`);
+            grad.addColorStop(0.35, `rgba(4, 89, 250, ${(meteor.alpha * 0.7).toFixed(3)})`);
+            grad.addColorStop(1, 'rgba(4, 89, 250, 0)');
+            ctx.strokeStyle = grad;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(meteor.headX, meteor.headY);
+            ctx.lineTo(meteor.tailX, meteor.tailY);
+            ctx.stroke();
+
+            ctx.fillStyle = `rgba(248, 250, 252, ${meteor.alpha.toFixed(3)})`;
+            ctx.beginPath();
+            ctx.arc(meteor.headX, meteor.headY, 2.2, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+
+          const scan = computeBugScanState(scanStartTimeMs, timeMs, reducedMotion);
+          if (scan.status === 'scanning') {
+            const pageSweepY = scan.sweepProgress * height;
+            const pageBeam = ctx.createLinearGradient(0, pageSweepY - 40, 0, pageSweepY + 4);
+            pageBeam.addColorStop(0, 'rgba(4, 89, 250, 0)');
+            pageBeam.addColorStop(0.75, 'rgba(4, 89, 250, 0.16)');
+            pageBeam.addColorStop(1, 'rgba(16, 185, 129, 0.45)');
+            ctx.fillStyle = pageBeam;
+            ctx.fillRect(0, pageSweepY - 40, width, 44);
+          }
+
+          drawOwl(timeMs);
+        };
+
+        const triggerBugScan = () => {
+          scanStartTimeMs = performance.now();
+          if (reducedMotion) {
+            drawFrame(scanStartTimeMs);
+          }
+        };
+
+        owlStage?.addEventListener('click', triggerBugScan);
+        owlStage?.addEventListener('keydown', (event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            triggerBugScan();
+          }
+        });
+
+        document.querySelectorAll<HTMLButtonElement>('[data-service-toggle]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.serviceToggle;
+            if (!id) return;
+            const panel = document.querySelector<HTMLElement>(`[data-service-panel="${id}"]`);
+            const chevron = document.querySelector<HTMLElement>(`[data-service-chevron="${id}"]`);
+            const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+            btn.setAttribute('aria-expanded', isExpanded ? 'false' : 'true');
+            panel?.classList.toggle('hidden', isExpanded);
+            if (chevron) chevron.textContent = isExpanded ? '+' : '−';
+          });
+        });
+
+        const qaRunBtn = document.querySelector<HTMLButtonElement>('[data-testid="qa-console-run-btn"]');
+        const qaSummaryEl = document.querySelector<HTMLElement>('[data-testid="qa-console-summary"]');
+        const qaConsoleEl = document.querySelector<HTMLElement>('[data-testid="qa-mini-console"]');
+        qaRunBtn?.addEventListener('click', () => {
+          if (!qaSummaryEl || !qaConsoleEl) return;
+          if (reducedMotion) {
+            qaConsoleEl.dataset.consoleState = 'passed';
+            qaSummaryEl.textContent = '4/4 PASSED · 0 BUGS EN PRODUCCIÓN (383ms)';
+            qaSummaryEl.style.color = '#10B981';
+            return;
+          }
+          qaConsoleEl.dataset.consoleState = 'running';
+          qaSummaryEl.textContent = 'EJECUTANDO 4 SUITES EN PARALELO...';
+          qaSummaryEl.style.color = '#F59E0B';
+          window.setTimeout(() => {
+            qaConsoleEl.dataset.consoleState = 'passed';
+            qaSummaryEl.textContent = '4/4 PASSED · 0 BUGS EN PRODUCCIÓN (383ms)';
+            qaSummaryEl.style.color = '#10B981';
+          }, 260);
+        });
+
+        const caseTabs = document.querySelectorAll<HTMLButtonElement>('[data-case-tab]');
+        const caseImg = document.querySelector<HTMLImageElement>('[data-testid="case-featured-image"]');
+        const caseCaption = document.querySelector<HTMLElement>('[data-testid="case-featured-caption"]');
+        caseTabs.forEach((tab) => {
+          tab.addEventListener('click', () => {
+            caseTabs.forEach((other) => {
+              const isSelected = other === tab;
+              other.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+              other.className = isSelected
+                ? 'cursor-pointer rounded-lg bg-[#0459FA] px-3 py-1.5 font-mono text-xs font-medium text-[#F8FAFC] transition-colors'
+                : 'cursor-pointer rounded-lg border border-[rgba(255,255,255,0.08)] bg-[#0E121B] px-3 py-1.5 font-mono text-xs text-[#94A3B8] transition-colors hover:text-[#F8FAFC]';
+            });
+            if (caseImg && tab.dataset.src) {
+              caseImg.src = tab.dataset.src;
+              caseImg.alt = tab.dataset.alt ?? '';
+            }
+            if (caseCaption && tab.dataset.caption) {
+              caseCaption.textContent = tab.dataset.caption;
+            }
+          });
+        });
+
+        const aboutModal = document.querySelector<HTMLDialogElement>('[data-testid="about-modal"]');
+        const openAboutBtn = document.querySelector<HTMLButtonElement>('[data-testid="open-about-modal"]');
+        const closeAboutBtn = document.querySelector<HTMLButtonElement>('[data-testid="close-about-modal"]');
+
+        openAboutBtn?.addEventListener('click', () => {
+          aboutModal?.showModal();
+        });
+
+        closeAboutBtn?.addEventListener('click', () => {
+          aboutModal?.close();
+        });
+
+        aboutModal?.addEventListener('click', (event) => {
+          if (event.target === aboutModal) {
+            aboutModal.close();
+          }
+        });
+
+        const copyEmailBtn = document.querySelector<HTMLButtonElement>('[data-testid="copy-email-btn"]');
+        copyEmailBtn?.addEventListener('click', async () => {
+          const email = copyEmailBtn.dataset.email ?? CONTACT_CONFIG.email;
+          try {
+            await navigator.clipboard.writeText(email);
+            copyEmailBtn.textContent = '¡Copiado!';
+            window.setTimeout(() => {
+              copyEmailBtn.textContent = 'Copiar correo';
+            }, 2000);
+          } catch {
+            copyEmailBtn.textContent = email;
+          }
+        });
+
+        const diagnosticForm = document.querySelector<HTMLFormElement>('[data-testid="diagnostic-form"]');
+        const feedbackEl = document.querySelector<HTMLElement>('[data-testid="diagnostic-feedback"]');
+        const actionsEl = document.querySelector<HTMLElement>('[data-testid="diagnostic-actions"]');
+        const sendWaEl = document.querySelector<HTMLAnchorElement>('[data-testid="diagnostic-send-whatsapp"]');
+        const sendMailEl = document.querySelector<HTMLAnchorElement>('[data-testid="diagnostic-send-email"]');
+
+        diagnosticForm?.addEventListener('submit', async (event) => {
+          event.preventDefault();
+          const formData = new FormData(diagnosticForm);
+          const payload = {
+            name: String(formData.get('name') ?? ''),
+            contact: String(formData.get('contact') ?? ''),
+            service: String(formData.get('service') ?? ''),
+            message: String(formData.get('message') ?? ''),
+          };
+
+          const check = validateDiagnosticForm(payload);
+          if (!feedbackEl) return;
+
+          if (!check.valid) {
+            feedbackEl.textContent = check.error ?? 'Revisa los campos obligatorios.';
+            feedbackEl.style.color = '#EF4444';
+            feedbackEl.classList.remove('hidden');
+            actionsEl?.classList.add('hidden');
+            actionsEl?.classList.remove('flex');
+            return;
+          }
+
+          if (CONTACT_CONFIG.web3FormsAccessKey) {
+            try {
+              await fetch('https://api.web3forms.com/submit', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ access_key: CONTACT_CONFIG.web3FormsAccessKey, ...payload }),
+              });
+            } catch {
+              // Fallback links remain available below
+            }
+          }
+
+          if (sendWaEl) sendWaEl.href = buildDiagnosticWhatsAppUrl(payload);
+          if (sendMailEl) sendMailEl.href = buildDiagnosticMailtoUrl(payload);
+
+          feedbackEl.textContent = '✓ Diagnóstico listo. Elige cómo enviarlo en un clic:';
+          feedbackEl.style.color = '#10B981';
+          feedbackEl.classList.remove('hidden');
+          actionsEl?.classList.remove('hidden');
+          actionsEl?.classList.add('flex');
+        });
+
+        const mobileToggleBtn = document.querySelector<HTMLButtonElement>('[data-testid="mobile-menu-toggle"]');
+        const mobileMenuEl = document.querySelector<HTMLElement>('[data-testid="mobile-menu"]');
+
+        const closeMobileMenu = () => {
+          mobileToggleBtn?.setAttribute('aria-expanded', 'false');
+          mobileMenuEl?.classList.add('hidden');
+          mobileMenuEl?.classList.remove('flex');
+        };
+
+        mobileToggleBtn?.addEventListener('click', () => {
+          const isOpen = mobileToggleBtn.getAttribute('aria-expanded') === 'true';
+          if (isOpen) {
+            closeMobileMenu();
+          } else {
+            mobileToggleBtn.setAttribute('aria-expanded', 'true');
+            mobileMenuEl?.classList.remove('hidden');
+            mobileMenuEl?.classList.add('flex');
+          }
+        });
+
+        document.querySelectorAll<HTMLAnchorElement>('[data-mobile-link]').forEach((link) => {
+          link.addEventListener('click', closeMobileMenu);
+        });
+
+        window.addEventListener('resize', () => {
+          width = canvas.width = window.innerWidth || 1280;
+          height = canvas.height = window.innerHeight || 800;
+          clusters = createGalaxyClusters(width, height);
+          constellations = createBackgroundConstellations(width, height);
+          celestialBodies = createCelestialBodies(width, height);
+          stars = createStarfield(DEFAULT_STAR_COUNT, width, height);
+          syncState();
+          drawFrame(performance.now());
+        });
+
+        window.addEventListener('pointermove', (event) => {
+          pointerX = (event.clientX / Math.max(1, width) - 0.5) * 2;
+          pointerY = (event.clientY / Math.max(1, height) - 0.5) * 2;
+          syncState();
+        });
+
+        window.addEventListener('scroll', () => {
+          scrollY = window.scrollY;
+          syncState();
+          if (reducedMotion) {
+            drawFrame(performance.now());
+          }
+        }, { passive: true });
+
+        syncState();
+        if (reducedMotion) {
+          drawFrame(0);
+        } else {
+          const loop = (now: number) => {
+            drawFrame(now);
+            requestAnimationFrame(loop);
+          };
+          requestAnimationFrame(loop);
+        }
+      }
+    </script>
+  </body>
+</html>
